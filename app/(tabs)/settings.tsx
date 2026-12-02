@@ -8,7 +8,9 @@ import {
   TouchableOpacity,
   Switch,
 } from 'react-native';
-import { Target, Activity, ChevronRight, Info, Globe, BookOpen, Bell, FileText, Shield, Sun, Moon, Monitor } from 'lucide-react-native';
+import { Target, Activity, ChevronRight, Info, Globe, BookOpen, Bell, FileText, Shield, Sun, Moon, Monitor, CircleHelp } from 'lucide-react-native';
+import Constants from 'expo-constants';
+import * as WebBrowser from 'expo-web-browser';
 import {
   isNotificationsSupported,
   openAppNotificationSettings,
@@ -38,6 +40,25 @@ const THEMES: { value: UserPreference['theme']; icon: typeof Sun }[] = [
   { value: 'dark', icon: Moon },
 ];
 
+const APP_VERSION = Constants.expoConfig?.version ?? '1.0.0';
+
+const ABOUT_LINKS = [
+  {
+    key: 'settings.privacy' as const,
+    url: 'https://workout-app-website-np1h.bolt.host/#/privacy',
+    icon: Shield,
+    iconBg: 'primaryDim',
+    iconColor: 'primary',
+  },
+  {
+    key: 'settings.support' as const,
+    url: 'https://workout-app-website-np1h.bolt.host/#/support',
+    icon: CircleHelp,
+    iconBg: 'accentDim',
+    iconColor: 'accent',
+  },
+] as const;
+
 function SectionHeader({ title, colors }: { title: string; colors: any }) {
   return (
     <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>
@@ -63,6 +84,10 @@ export default function SettingsScreen() {
   const { preferences, update } = usePreferences();
   const { t } = useTranslation();
   const router = useRouter();
+
+  const openLink = (url: string) => {
+    WebBrowser.openBrowserAsync(url, { presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET });
+  };
 
   const handleToggleNotifications = async (value: boolean) => {
     if (value) {
@@ -331,9 +356,40 @@ export default function SettingsScreen() {
           </SettingsCard>
         </View>
 
+        <View style={styles.section}>
+          <SectionHeader title={t('settings.aboutSection')} colors={colors} />
+          <SettingsCard colors={colors}>
+            {ABOUT_LINKS.map((link, i) => {
+              const Icon = link.icon;
+              const iconBg = link.iconBg === 'primaryDim' ? colors.primaryDim : `${colors.accent}20`;
+              const iconColor = link.iconColor === 'primary' ? colors.primary : colors.accent;
+              return (
+                <React.Fragment key={link.key}>
+                  <TouchableOpacity
+                    style={styles.row}
+                    activeOpacity={0.7}
+                    onPress={() => openLink(link.url)}
+                  >
+                    <View style={styles.rowLeft}>
+                      <View style={[styles.rowIcon, { backgroundColor: iconBg }]}>
+                        <Icon size={16} color={iconColor} strokeWidth={2} />
+                      </View>
+                      <Text style={[styles.rowLabel, { color: colors.text }]}>
+                        {t(link.key)}
+                      </Text>
+                    </View>
+                    <ChevronRight size={18} color={colors.textTertiary} strokeWidth={2} />
+                  </TouchableOpacity>
+                  {i < ABOUT_LINKS.length - 1 && <Divider colors={colors} />}
+                </React.Fragment>
+              );
+            })}
+          </SettingsCard>
+        </View>
+
         <View style={styles.versionWrap}>
           <Text style={[styles.versionText, { color: colors.textTertiary }]}>
-            {t('settings.version')}
+            {t('settings.version')} {APP_VERSION}
           </Text>
         </View>
       </ScrollView>

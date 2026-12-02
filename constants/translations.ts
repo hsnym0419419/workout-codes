@@ -23,6 +23,7 @@ export type TranslationKey =
   | 'settings.title' | 'settings.subtitle'
   | 'settings.fitnessGoal' | 'settings.fitnessLevel' | 'settings.language'
   | 'settings.appearance' | 'settings.theme.system' | 'settings.theme.light' | 'settings.theme.dark'
+  | 'settings.aboutSection' | 'settings.support'
   | 'settings.about' | 'settings.version'
   | 'goal.weight_loss' | 'goal.strength' | 'goal.endurance' | 'goal.flexibility'
   | 'level.beginner' | 'level.intermediate' | 'level.advanced'
@@ -91,7 +92,8 @@ const en: Dict = {
   'settings.fitnessGoal': 'Fitness Goal', 'settings.fitnessLevel': 'Fitness Level',
   'settings.language': 'Language',
   'settings.appearance': 'Appearance', 'settings.theme.system': 'System', 'settings.theme.light': 'Light', 'settings.theme.dark': 'Dark',
-  'settings.about': 'About 7-Minute Workout', 'settings.version': 'Version 1.0.0',
+  'settings.aboutSection': 'About', 'settings.support': 'Support',
+  'settings.about': 'About 7-Minute Workout', 'settings.version': 'Version',
   'goal.weight_loss': 'Weight Loss', 'goal.strength': 'Strength',
   'goal.endurance': 'Endurance', 'goal.flexibility': 'Flexibility',
   'level.beginner': 'Beginner', 'level.intermediate': 'Intermediate', 'level.advanced': 'Advanced',
@@ -196,7 +198,8 @@ const ja: Dict = {
   'settings.fitnessGoal': 'フィットネスの目標', 'settings.fitnessLevel': 'フィットネスレベル',
   'settings.language': '言語設定',
   'settings.appearance': '外観', 'settings.theme.system': 'システム', 'settings.theme.light': 'ライト', 'settings.theme.dark': 'ダーク',
-  'settings.about': '7分間ワークアウトについて', 'settings.version': 'バージョン 1.0.0',
+  'settings.aboutSection': 'このアプリについて', 'settings.support': 'サポート',
+  'settings.about': '7分間ワークアウトについて', 'settings.version': 'バージョン',
   'goal.weight_loss': '減量', 'goal.strength': '筋力',
   'goal.endurance': '持久力', 'goal.flexibility': '柔軟性',
   'level.beginner': '初級', 'level.intermediate': '中級', 'level.advanced': '上級',
@@ -301,7 +304,8 @@ const fr: Dict = {
   'settings.fitnessGoal': 'Objectif fitness', 'settings.fitnessLevel': 'Niveau fitness',
   'settings.language': 'Langue',
   'settings.appearance': 'Apparence', 'settings.theme.system': 'Système', 'settings.theme.light': 'Clair', 'settings.theme.dark': 'Sombre',
-  'settings.about': 'À propos de 7-Minute Workout', 'settings.version': 'Version 1.0.0',
+  'settings.aboutSection': 'À propos', 'settings.support': 'Assistance',
+  'settings.about': 'À propos de 7-Minute Workout', 'settings.version': 'Version',
   'goal.weight_loss': 'Perte de poids', 'goal.strength': 'Force',
   'goal.endurance': 'Endurance', 'goal.flexibility': 'Souplesse',
   'level.beginner': 'Débutant', 'level.intermediate': 'Intermédiaire', 'level.advanced': 'Avancé',
@@ -406,7 +410,8 @@ const es: Dict = {
   'settings.fitnessGoal': 'Objetivo fitness', 'settings.fitnessLevel': 'Nivel fitness',
   'settings.language': 'Idioma',
   'settings.appearance': 'Apariencia', 'settings.theme.system': 'Sistema', 'settings.theme.light': 'Claro', 'settings.theme.dark': 'Oscuro',
-  'settings.about': 'Acerca de 7-Minute Workout', 'settings.version': 'Versión 1.0.0',
+  'settings.aboutSection': 'Acerca de', 'settings.support': 'Soporte',
+  'settings.about': 'Acerca de 7-Minute Workout', 'settings.version': 'Versión',
   'goal.weight_loss': 'Pérdida de peso', 'goal.strength': 'Fuerza',
   'goal.endurance': 'Resistencia', 'goal.flexibility': 'Flexibilidad',
   'level.beginner': 'Principiante', 'level.intermediate': 'Intermedio', 'level.advanced': 'Avanzado',
@@ -511,7 +516,8 @@ const zh: Dict = {
   'settings.fitnessGoal': '健身目标', 'settings.fitnessLevel': '健身等级',
   'settings.language': '语言',
   'settings.appearance': '外观', 'settings.theme.system': '跟随系统', 'settings.theme.light': '浅色', 'settings.theme.dark': '深色',
-  'settings.about': '关于 7-Minute Workout', 'settings.version': '版本 1.0.0',
+  'settings.aboutSection': '关于', 'settings.support': '支持',
+  'settings.about': '关于 7-Minute Workout', 'settings.version': '版本',
   'goal.weight_loss': '减重', 'goal.strength': '力量',
   'goal.endurance': '耐力', 'goal.flexibility': '柔韧性',
   'level.beginner': '初级', 'level.intermediate': '中级', 'level.advanced': '高级',
