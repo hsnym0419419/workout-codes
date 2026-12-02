@@ -1,9 +1,10 @@
 import { Platform, Linking } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
-import { supabase } from '@/lib/supabase';
 
 const REMINDER_ID_KEY = 'workout_reminder';
+const LOGS_STORAGE_KEY = 'workout_logs';
 const REMINDER_HOUR = 20;
 const REMINDER_MINUTE = 0;
 
@@ -53,13 +54,13 @@ export async function cancelReminder() {
 async function didWorkoutToday(): Promise<boolean> {
   const start = new Date();
   start.setHours(0, 0, 0, 0);
-  const { data } = await supabase
-    .from('workout_logs')
-    .select('id')
-    .eq('completed', true)
-    .gte('date', start.toISOString())
-    .limit(1);
-  return Array.isArray(data) && data.length > 0;
+  try {
+    const raw = await AsyncStorage.getItem(LOGS_STORAGE_KEY);
+    const logs = raw ? (JSON.parse(raw) as { date: string; completed: boolean }[]) : [];
+    return logs.some((log) => log.completed && new Date(log.date) >= start);
+  } catch {
+    return false;
+  }
 }
 
 function tomorrowReminderDate(): Date {
