@@ -15,7 +15,7 @@ import { usePreferences } from '@/hooks/usePreferences';
 import { useTranslation } from '@/hooks/useTranslation';
 import { ExerciseCard } from '@/components/atoms/molecules/ExerciseCard';
 import { workoutsByGoalAndLevel, DEFAULT_WORKOUT } from '@/constants/workouts';
-import { AdBanner, AD_BANNER_HEIGHT } from '@/components/ads/AdBanner';
+import { AdBanner } from '@/components/ads/AdBanner';
 
 export default function HomeScreen() {
   const { colors, isDark } = useColorScheme();
@@ -34,7 +34,7 @@ export default function HomeScreen() {
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
       <ScrollView
         style={{ flex: 1 }}
-        contentContainerStyle={[styles.scroll, { paddingBottom: 40 + AD_BANNER_HEIGHT }]}
+        contentContainerStyle={[styles.scroll, { paddingBottom: 40 }]}
         showsVerticalScrollIndicator={false}
       >
 
@@ -109,7 +109,7 @@ export default function HomeScreen() {
         </View>
 
       </ScrollView>
-      <AdBanner style={{ backgroundColor: colors.background }} />
+      <AdBanner />
     </SafeAreaView>
   );
 }

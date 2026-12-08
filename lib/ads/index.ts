@@ -2,6 +2,13 @@ import { Platform } from 'react-native';
 
 export const ADS_SUPPORTED = Platform.OS === 'ios' || Platform.OS === 'android';
 
+export const USE_TEST_ADS = process.env.EXPO_PUBLIC_USE_TEST_ADS === 'true';
+
+export const AD_UNITS = {
+  banner: USE_TEST_ADS ? 'test-banner' : 'ca-app-pub-2463212937075161/1456159262',
+  interstitial: USE_TEST_ADS ? 'test-interstitial' : 'ca-app-pub-2463212937075161/2371609511',
+};
+
 type AdModule = typeof import('react-native-google-mobile-ads');
 
 let mod: AdModule | null = null;
@@ -36,5 +43,7 @@ export async function initAds(): Promise<void> {
   try {
     await m.default().initialize();
     initialized = true;
-  } catch {}
+  } catch (err) {
+    console.warn('[Ads] initialize failed', err);
+  }
 }

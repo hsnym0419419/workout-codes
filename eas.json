@@ -13,6 +13,12 @@
     },
     "production": {
       "autoIncrement": true
+    },
+    "testads": {
+      "extends": "production",
+      "env": {
+        "EXPO_PUBLIC_USE_TEST_ADS": "true"
+      }
     }
   },
   "submit": {

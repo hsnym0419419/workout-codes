@@ -1,4 +1,4 @@
-import { getAdsModule, ADS_SUPPORTED } from './index';
+import { getAdsModule, ADS_SUPPORTED, AD_UNITS, USE_TEST_ADS } from './index';
 
 let interstitial: any = null;
 let loaded = false;
@@ -13,14 +13,16 @@ function ensureLoaded() {
   if (loaded || loading) return;
   try {
     if (!interstitial) {
-      interstitial = m.InterstitialAd.createForAdRequest('ca-app-pub-2463212937075161/2371609511', {
+      const unitId = USE_TEST_ADS ? m.TestIds.INTERSTITIAL : AD_UNITS.interstitial;
+      interstitial = m.InterstitialAd.createForAdRequest(unitId, {
         requestNonPersonalizedAdsOnly: true,
       });
       interstitial.addAdEventListener(m.AdEventType.LOADED, () => {
         loaded = true;
         loading = false;
       });
-      interstitial.addAdEventListener(m.AdEventType.ERROR, () => {
+      interstitial.addAdEventListener(m.AdEventType.ERROR, (error: { code?: string; message?: string }) => {
+        console.warn('[Ads] Interstitial failed to load', error?.code, error?.message);
         loaded = false;
         loading = false;
       });
