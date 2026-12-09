@@ -4,7 +4,6 @@ import { CircleCheck as CheckCircle, Circle as XCircle, Clock, Flame } from 'luc
 import { WorkoutLog } from '@/types/workout';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { useTranslation } from '@/hooks/useTranslation';
-import { EXERCISES } from '@/constants/exercises';
 
 interface HistoryItemProps {
   log: WorkoutLog;
@@ -75,7 +74,7 @@ export function HistoryItem({ log }: HistoryItemProps) {
           <View style={styles.statItem}>
             <Flame size={12} color={colors.accent} strokeWidth={2} />
             <Text style={[styles.statText, { color: colors.textSecondary }]}>
-              {log.exercises_completed}/{EXERCISES.length} {t('history.exercises')}
+              {log.exercises_completed}/{log.exercises_total ?? log.exercises_completed} {t('history.exercises')}
             </Text>
           </View>
         </View>

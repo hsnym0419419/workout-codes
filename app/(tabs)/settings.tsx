@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   Switch,
 } from 'react-native';
-import { Target, Activity, ChevronRight, Info, Globe, BookOpen, Bell, FileText, Shield, Sun, Moon, Monitor, CircleHelp } from 'lucide-react-native';
+import { Target, Activity, ChevronRight, Info, Globe, BookOpen, Bell, Shield, Sun, Moon, Monitor, CircleHelp } from 'lucide-react-native';
 import Constants from 'expo-constants';
 import * as WebBrowser from 'expo-web-browser';
 import {
@@ -317,38 +317,6 @@ export default function SettingsScreen() {
                 </View>
                 <Text style={[styles.rowLabel, { color: colors.text }]}>
                   {t('settings.guide')}
-                </Text>
-              </View>
-              <ChevronRight size={18} color={colors.textTertiary} strokeWidth={2} />
-            </TouchableOpacity>
-            <Divider colors={colors} />
-            <TouchableOpacity
-              style={styles.row}
-              activeOpacity={0.7}
-              onPress={() => router.push('/legal/terms')}
-            >
-              <View style={styles.rowLeft}>
-                <View style={[styles.rowIcon, { backgroundColor: `${colors.accent}20` }]}>
-                  <FileText size={16} color={colors.accent} strokeWidth={2} />
-                </View>
-                <Text style={[styles.rowLabel, { color: colors.text }]}>
-                  {t('settings.terms')}
-                </Text>
-              </View>
-              <ChevronRight size={18} color={colors.textTertiary} strokeWidth={2} />
-            </TouchableOpacity>
-            <Divider colors={colors} />
-            <TouchableOpacity
-              style={styles.row}
-              activeOpacity={0.7}
-              onPress={() => router.push('/legal/privacy')}
-            >
-              <View style={styles.rowLeft}>
-                <View style={[styles.rowIcon, { backgroundColor: colors.primaryDim }]}>
-                  <Shield size={16} color={colors.primary} strokeWidth={2} />
-                </View>
-                <Text style={[styles.rowLabel, { color: colors.text }]}>
-                  {t('settings.privacy')}
                 </Text>
               </View>
               <ChevronRight size={18} color={colors.textTertiary} strokeWidth={2} />

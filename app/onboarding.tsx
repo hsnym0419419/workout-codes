@@ -89,11 +89,11 @@ function WelcomeMock({ colors, t }: { colors: ColorScheme; t: (k: TranslationKey
       <View style={styles.statRow}>
         <View style={[styles.miniChip, { backgroundColor: colors.secondary + '20' }]}>
           <Clock size={10} color={colors.secondary} strokeWidth={2} />
-          <Text style={[styles.miniChipText, { color: colors.text }]}>7 min</Text>
+          <Text style={[styles.miniChipText, { color: colors.text }]}>5 min</Text>
         </View>
         <View style={[styles.miniChip, { backgroundColor: colors.primaryDim }]}>
           <Zap size={10} color={colors.primary} strokeWidth={2} />
-          <Text style={[styles.miniChipText, { color: colors.text }]}>12</Text>
+          <Text style={[styles.miniChipText, { color: colors.text }]}>8</Text>
         </View>
         <View style={[styles.miniChip, { backgroundColor: colors.accent + '20' }]}>
           <Flame size={10} color={colors.accent} strokeWidth={2} />

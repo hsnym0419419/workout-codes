@@ -15,8 +15,9 @@ interface RepCounterProps {
 
 function calcDone(repCount: number, duration: number, timeRemaining: number): number {
   const elapsed = Math.max(0, duration - timeRemaining);
+  if (elapsed >= duration) return repCount;
   const intervalSec = duration / repCount;
-  return Math.min(Math.floor(elapsed / intervalSec), repCount);
+  return Math.min(Math.floor(elapsed / intervalSec), repCount - 1);
 }
 
 export function RepCounter({ repType, repCount, duration, timeRemaining, timedSplitSec, colors }: RepCounterProps) {

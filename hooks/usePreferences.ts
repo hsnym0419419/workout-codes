@@ -1,15 +1,27 @@
 import { useState, useCallback, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { UserPreference } from '@/types/user';
+import * as Localization from 'expo-localization';
+import { Language, UserPreference } from '@/types/user';
 
 const STORAGE_KEY = 'user_preferences';
+
+const SUPPORTED_LANGUAGES: Language[] = ['en', 'ja', 'fr', 'es', 'zh'];
+
+function detectDeviceLanguage(): Language {
+  const locales = Localization.getLocales();
+  for (const locale of locales) {
+    const code = locale.languageCode as Language | undefined;
+    if (code && SUPPORTED_LANGUAGES.includes(code)) return code;
+  }
+  return 'en';
+}
 
 const DEFAULT: UserPreference = {
   goal: 'weight_loss',
   level: 'beginner',
   soundEnabled: true,
   vibrationEnabled: true,
-  language: 'en',
+  language: '' as unknown as Language,
   theme: 'system',
   hasSeenOnboarding: false,
   notificationsEnabled: false,
@@ -19,6 +31,11 @@ const DEFAULT: UserPreference = {
 let cache: UserPreference | null = null;
 let diskLoaded = false;
 const listeners = new Set<(prefs: UserPreference) => void>();
+
+function withDeviceLanguage(prefs: UserPreference): UserPreference {
+  if (prefs.language) return prefs;
+  return { ...prefs, language: detectDeviceLanguage() };
+}
 
 function notify(prefs: UserPreference) {
   cache = prefs;
@@ -30,15 +47,15 @@ async function load(): Promise<UserPreference> {
   try {
     const raw = await AsyncStorage.getItem(STORAGE_KEY);
     if (raw) {
-      const parsed = { ...DEFAULT, ...JSON.parse(raw) };
+      const parsed = withDeviceLanguage({ ...DEFAULT, ...JSON.parse(raw) });
       cache = parsed;
       diskLoaded = true;
       return parsed;
     }
   } catch {}
-  cache = DEFAULT;
+  cache = withDeviceLanguage(DEFAULT);
   diskLoaded = true;
-  return DEFAULT;
+  return cache;
 }
 
 async function persist(prefs: UserPreference) {

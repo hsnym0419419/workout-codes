@@ -60,7 +60,7 @@ export function useWorkoutTimer(exercises: Exercise[]): WorkoutTimerResult {
     const exs = exercisesRef.current;
     if (ph === 'exercise') {
       const ex = exs[idx];
-      if (ex && ex.rest > 0) { _beginPhase(idx, 'rest'); }
+      if (ex && ex.rest > 0 && idx + 1 < exs.length) { _beginPhase(idx, 'rest'); }
       else { _beginPhase(idx + 1, 'exercise'); }
     } else if (ph === 'rest') {
       _beginPhase(idx + 1, 'exercise');

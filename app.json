@@ -13,7 +13,14 @@
       "bundleIdentifier": "com.hsnym0419419.boltexponativewind",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "locales": [
+        "en",
+        "ja",
+        "fr",
+        "es",
+        "zh-Hans"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -37,8 +44,23 @@
           "androidAppId": "ca-app-pub-3940256099942544~3347511713",
           "iosAppId": "ca-app-pub-2463212937075161~1839302640"
         }
-      ]
+      ],
+      "expo-localization"
     ],
+    "locales": {
+      "ja": {
+        "NSUserTrackingUsageDescription": "お客様に合わせた広告を表示するために使用されます。"
+      },
+      "fr": {
+        "NSUserTrackingUsageDescription": "Cet identifiant servira à vous proposer des publicités personnalisées."
+      },
+      "es": {
+        "NSUserTrackingUsageDescription": "Este identificador se utilizará para mostrarte anuncios personalizados."
+      },
+      "zh-Hans": {
+        "NSUserTrackingUsageDescription": "此标识符将用于向您提供个性化广告。"
+      }
+    },
     "experiments": {
       "typedRoutes": true
     },

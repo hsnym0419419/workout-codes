@@ -4,6 +4,7 @@ export interface WorkoutLog {
   completed: boolean;
   duration_seconds: number;
   exercises_completed: number;
+  exercises_total?: number;
   created_at?: string;
 }
 

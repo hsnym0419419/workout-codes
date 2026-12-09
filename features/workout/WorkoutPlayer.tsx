@@ -27,6 +27,7 @@ import { useHistory } from '@/hooks/useHistory';
 import { usePreferences } from '@/hooks/usePreferences';
 import { cancelReminder, syncReminder } from '@/lib/notifications';
 import { maybeShowWorkoutCompletionAd, preloadInterstitial } from '@/lib/ads/interstitial';
+import { toUri } from '@/lib/media';
 import { CountdownCircle } from '@/components/atoms/molecules/CountdownCircle';
 import { ProgressBar } from '@/components/atoms/ProgressBar';
 import { VideoPlayer } from '@/components/atoms/molecules/VideoPlayer';
@@ -355,6 +356,14 @@ export function WorkoutPlayer({ exercises, onBack }: WorkoutPlayerProps) {
   }, []);
 
   useEffect(() => {
+    for (const ex of exercises) {
+      if (!ex.thumbnail) continue;
+      const uri = toUri(ex.thumbnail);
+      if (uri) Image.prefetch(uri).catch(() => {});
+    }
+  }, [exercises]);
+
+  useEffect(() => {
     if (timer.phase === 'completed' && !savedRef.current) {
       savedRef.current = true;
       saveLog({
@@ -362,6 +371,7 @@ export function WorkoutPlayer({ exercises, onBack }: WorkoutPlayerProps) {
         completed: true,
         duration_seconds: timer.totalElapsed,
         exercises_completed: timer.totalExercises,
+        exercises_total: exercises.length,
       });
       if (preferences.notificationsEnabled) {
         cancelReminder().then(() =>
