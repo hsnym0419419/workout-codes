@@ -27,7 +27,8 @@ const PLOT_H = HEIGHT - PAD_TOP - PAD_BOTTOM;
 const VISIBLE_COUNT = 7;
 const SLOT_WIDTH = 48;
 
-function estimateCalories(log: WorkoutLog): number {
+export function estimateCalories(log: WorkoutLog): number {
+  if (log.calories != null) return log.calories;
   return Math.round(log.exercises_completed * 6);
 }
 

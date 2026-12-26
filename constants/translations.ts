@@ -13,7 +13,7 @@ export type TranslationKey =
   | 'home.title' | 'home.subtitle' | 'home.start' | 'home.changeGoal'
   | 'home.todayExercises' | 'home.tapPreview' | 'home.min' | 'home.moves'
   | 'history.title' | 'history.subtitle'
-  | 'history.completed' | 'history.total' | 'history.minutes'
+  | 'history.completed' | 'history.total' | 'history.minutes' | 'history.lessThanMinute'
   | 'history.empty.title' | 'history.empty.text'
   | 'history.error.title' | 'history.error.text'
   | 'history.today' | 'history.yesterday' | 'history.daysAgo'
@@ -78,6 +78,7 @@ const en: Dict = {
   'home.min': 'min', 'home.moves': 'moves',
   'history.title': 'History', 'history.subtitle': 'Your workout journey',
   'history.completed': 'Completed', 'history.total': 'Total', 'history.minutes': 'Minutes',
+  'history.lessThanMinute': 'Less than a minute',
   'history.empty.title': 'No workouts yet',
   'history.empty.text': 'Complete your first workout to see your history here.',
   'history.error.title': 'Could not load history',
@@ -184,6 +185,7 @@ const ja: Dict = {
   'home.min': '分', 'home.moves': '種目',
   'history.title': '履歴', 'history.subtitle': 'あなたのワークアウトの記録',
   'history.completed': '完了', 'history.total': '合計', 'history.minutes': '分',
+  'history.lessThanMinute': '1分未満',
   'history.empty.title': 'まだワークアウトがありません',
   'history.empty.text': '最初のワークアウトを完了すると、ここに履歴が表示されます。',
   'history.error.title': '履歴を読み込めませんでした',
@@ -290,6 +292,7 @@ const fr: Dict = {
   'home.min': 'min', 'home.moves': 'exercices',
   'history.title': 'Historique', 'history.subtitle': 'Votre parcours sportif',
   'history.completed': 'Terminés', 'history.total': 'Total', 'history.minutes': 'Minutes',
+  'history.lessThanMinute': 'Moins d’une minute',
   'history.empty.title': 'Aucun entraînement',
   'history.empty.text': 'Terminez votre premier entraînement pour voir votre historique ici.',
   'history.error.title': 'Impossible de charger l’historique',
@@ -396,6 +399,7 @@ const es: Dict = {
   'home.min': 'min', 'home.moves': 'movimientos',
   'history.title': 'Historial', 'history.subtitle': 'Tu recorrido de entrenamiento',
   'history.completed': 'Completados', 'history.total': 'Total', 'history.minutes': 'Minutos',
+  'history.lessThanMinute': 'Menos de un minuto',
   'history.empty.title': 'Aún no hay entrenamientos',
   'history.empty.text': 'Completa tu primer entrenamiento para ver tu historial aquí.',
   'history.error.title': 'No se pudo cargar el historial',
@@ -502,6 +506,7 @@ const zh: Dict = {
   'home.min': '分钟', 'home.moves': '项',
   'history.title': '历史', 'history.subtitle': '您的锻炼历程',
   'history.completed': '已完成', 'history.total': '总数', 'history.minutes': '分钟',
+  'history.lessThanMinute': '不足1分钟',
   'history.empty.title': '暂无锻炼记录',
   'history.empty.text': '完成您的第一次锻炼后，将在此处显示历史记录。',
   'history.error.title': '无法加载历史记录',

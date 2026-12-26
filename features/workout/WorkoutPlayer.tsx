@@ -101,10 +101,11 @@ function IdleView({
 }
 
 function CompletedView({
-  totalElapsed, count, onReset, onBack, colors,
+  totalElapsed, count, calories, onReset, onBack, colors,
 }: {
   totalElapsed: number;
   count: number;
+  calories: number;
   onReset: () => void;
   onBack: () => void;
   colors: Colors;
@@ -131,7 +132,7 @@ function CompletedView({
           {[
             { icon: Clock, val: m + ':' + String(s).padStart(2, '0'), lbl: t('player.duration'), col: colors.secondary },
             { icon: Flame, val: String(count), lbl: t('player.exercises'), col: colors.accent },
-            { icon: Wind,  val: '~60',         lbl: t('player.calories'),  col: colors.warning },
+            { icon: Wind,  val: String(calories),  lbl: t('player.calories'),  col: colors.warning },
           ].map(({ icon: Icon, val, lbl, col }) => (
             <View key={lbl} style={[styles.doneStat, { backgroundColor: colors.surface, borderColor: colors.border }]}>
               <Icon size={20} color={col} strokeWidth={2} />
@@ -351,6 +352,14 @@ export function WorkoutPlayer({ exercises, onBack }: WorkoutPlayerProps) {
   const { t } = useTranslation();
   const savedRef = useRef(false);
 
+  const menuActiveSec = exercises.reduce((a, e) => a + e.duration, 0);
+  const menuCalories = Math.round((menuActiveSec / 30) * 6);
+
+  const completedCalories =
+    menuActiveSec > 0
+      ? Math.round((menuCalories * timer.activeElapsed) / menuActiveSec)
+      : 0;
+
   useEffect(() => {
     preloadInterstitial();
   }, []);
@@ -370,8 +379,9 @@ export function WorkoutPlayer({ exercises, onBack }: WorkoutPlayerProps) {
         date: new Date().toISOString(),
         completed: true,
         duration_seconds: timer.totalElapsed,
-        exercises_completed: timer.totalExercises,
+        exercises_completed: timer.completedCount,
         exercises_total: exercises.length,
+        calories: completedCalories,
       });
       if (preferences.notificationsEnabled) {
         cancelReminder().then(() =>
@@ -380,7 +390,7 @@ export function WorkoutPlayer({ exercises, onBack }: WorkoutPlayerProps) {
       }
       maybeShowWorkoutCompletionAd();
     }
-  }, [timer.phase, timer.totalElapsed, timer.totalExercises, saveLog, preferences.notificationsEnabled, t]);
+  }, [timer.phase, timer.totalElapsed, timer.completedCount, timer.activeElapsed, completedCalories, exercises, saveLog, preferences.notificationsEnabled, t]);
 
   if (timer.phase === 'idle') {
     return <IdleView exercises={exercises} onStart={timer.start} onBack={onBack} colors={colors} />;
@@ -390,7 +400,8 @@ export function WorkoutPlayer({ exercises, onBack }: WorkoutPlayerProps) {
     return (
       <CompletedView
         totalElapsed={timer.totalElapsed}
-        count={timer.totalExercises}
+        count={timer.completedCount}
+        calories={completedCalories}
         onReset={() => { savedRef.current = false; timer.reset(); }}
         onBack={onBack}
         colors={colors}

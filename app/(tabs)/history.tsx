@@ -14,7 +14,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { useHistory } from '@/hooks/useHistory';
 import { useTranslation } from '@/hooks/useTranslation';
 import { HistoryItem } from '@/components/atoms/molecules/HistoryItem';
-import { CaloriesChart } from '@/components/atoms/molecules/CaloriesChart';
+import { CaloriesChart, estimateCalories } from '@/components/atoms/molecules/CaloriesChart';
 
 function EmptyState({
   colors,
@@ -48,7 +48,10 @@ export default function HistoryScreen() {
   );
 
   const completedCount = logs.filter((l) => l.completed).length;
-  const totalMinutes = logs.reduce((a, l) => a + Math.round(l.duration_seconds / 60), 0);
+  const totalCalories = logs.reduce((a, l) => a + estimateCalories(l), 0);
+  const totalSeconds = logs.reduce((a, l) => a + l.duration_seconds, 0);
+  const lessThanMinute = totalSeconds > 0 && totalSeconds < 60;
+  const totalMinutes = Math.floor(totalSeconds / 60);
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
@@ -85,8 +88,10 @@ export default function HistoryScreen() {
             </View>
             <View style={[styles.statCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
               <Flame size={20} color={colors.accent} strokeWidth={2} />
-              <Text style={[styles.statNum, { color: colors.text }]}>{totalMinutes}</Text>
-              <Text style={[styles.statLbl, { color: colors.textSecondary }]}>{t('history.minutes')}</Text>
+              <Text style={[styles.statNum, { color: colors.text }]}>{totalCalories}</Text>
+              <Text style={[styles.statLbl, { color: colors.textSecondary }]}>
+                {lessThanMinute ? t('history.lessThanMinute') : totalMinutes + ' ' + t('history.minutes')}
+              </Text>
             </View>
           </View>
         )}

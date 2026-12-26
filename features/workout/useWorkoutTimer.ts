@@ -9,6 +9,8 @@ export interface WorkoutTimerResult {
   isPaused: boolean;
   timeRemaining: number;
   totalElapsed: number;
+  activeElapsed: number;
+  completedCount: number;
   currentExercise: Exercise | undefined;
   nextExercise: Exercise | undefined;
   totalExercises: number;
@@ -26,11 +28,14 @@ export function useWorkoutTimer(exercises: Exercise[]): WorkoutTimerResult {
   const [isPaused, setIsPaused] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(0);
   const [totalElapsed, setTotalElapsed] = useState(0);
+  const [activeElapsed, setActiveElapsed] = useState(0);
+  const [completedCount, setCompletedCount] = useState(0);
 
   const endTimeRef = useRef<number | null>(null);
   const pausedRemainingRef = useRef(0);
   const currentIndexRef = useRef(0);
   const currentPhaseRef = useRef<TimerPhase>('idle');
+  const activeElapsedRef = useRef(0);
   const exercisesRef = useRef(exercises);
   const mainIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const elapsedIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -54,11 +59,12 @@ export function useWorkoutTimer(exercises: Exercise[]): WorkoutTimerResult {
     if (elapsedIntervalRef.current) { clearInterval(elapsedIntervalRef.current); elapsedIntervalRef.current = null; }
   }
 
-  function _advance() {
+  function _advance(counted: boolean) {
     const idx = currentIndexRef.current;
     const ph = currentPhaseRef.current;
     const exs = exercisesRef.current;
     if (ph === 'exercise') {
+      if (counted) { setCompletedCount((c) => c + 1); }
       const ex = exs[idx];
       if (ex && ex.rest > 0 && idx + 1 < exs.length) { _beginPhase(idx, 'rest'); }
       else { _beginPhase(idx + 1, 'exercise'); }
@@ -73,7 +79,7 @@ export function useWorkoutTimer(exercises: Exercise[]): WorkoutTimerResult {
       if (endTimeRef.current === null) return;
       const remaining = Math.max(0, Math.ceil((endTimeRef.current - Date.now()) / 1000));
       setTimeRemaining(remaining);
-      if (remaining <= 0) { _clearMain(); _advance(); }
+      if (remaining <= 0) { _clearMain(); _advance(true); }
     }, 200);
   }
 
@@ -94,8 +100,17 @@ export function useWorkoutTimer(exercises: Exercise[]): WorkoutTimerResult {
 
   const start = useCallback(() => {
     setTotalElapsed(0);
+    setActiveElapsed(0);
+    activeElapsedRef.current = 0;
+    setCompletedCount(0);
     _clearElapsed();
-    elapsedIntervalRef.current = setInterval(() => setTotalElapsed((t) => t + 1), 1000);
+    elapsedIntervalRef.current = setInterval(() => {
+      setTotalElapsed((t) => t + 1);
+      if (currentPhaseRef.current === 'exercise') {
+        activeElapsedRef.current += 1;
+        setActiveElapsed(activeElapsedRef.current);
+      }
+    }, 1000);
     _beginPhase(0, 'exercise');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -119,13 +134,19 @@ export function useWorkoutTimer(exercises: Exercise[]): WorkoutTimerResult {
     endTimeRef.current = Date.now() + pausedRemainingRef.current * 1000;
     setTimeRemaining(pausedRemainingRef.current);
     setIsPaused(false);
-    elapsedIntervalRef.current = setInterval(() => setTotalElapsed((t) => t + 1), 1000);
+    elapsedIntervalRef.current = setInterval(() => {
+      setTotalElapsed((t) => t + 1);
+      if (currentPhaseRef.current === 'exercise') {
+        activeElapsedRef.current += 1;
+        setActiveElapsed(activeElapsedRef.current);
+      }
+    }, 1000);
     _startInterval();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const skip = useCallback(() => {
-    _advance();
+    _advance(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -139,13 +160,16 @@ export function useWorkoutTimer(exercises: Exercise[]): WorkoutTimerResult {
     setIsPaused(false);
     setTimeRemaining(0);
     setTotalElapsed(0);
+    setActiveElapsed(0);
+    activeElapsedRef.current = 0;
+    setCompletedCount(0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const overallProgress = phase === 'completed' ? 1 : exercises.length > 0 ? currentIndex / exercises.length : 0;
 
   return {
-    currentIndex, phase, isPaused, timeRemaining, totalElapsed,
+    currentIndex, phase, isPaused, timeRemaining, totalElapsed, activeElapsed, completedCount,
     currentExercise: exercises[currentIndex],
     nextExercise: exercises[currentIndex + 1],
     totalExercises: exercises.length,

@@ -76,8 +76,7 @@ export function HistoryItem({ log }: HistoryItemProps) {
             <Text style={[styles.statText, { color: colors.textSecondary }]}>
               {log.exercises_completed}/{log.exercises_total ?? log.exercises_completed} {t('history.exercises')}
             </Text>
-          </View>
-        </View>
+          </View>        </View>
       </View>
 
       <View style={styles.rightSection}>

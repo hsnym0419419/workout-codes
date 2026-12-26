@@ -5,6 +5,7 @@ export interface WorkoutLog {
   duration_seconds: number;
   exercises_completed: number;
   exercises_total?: number;
+  calories?: number;
   created_at?: string;
 }
 
