@@ -86,11 +86,21 @@ export function useWorkoutTimer(exercises: Exercise[]): WorkoutTimerResult {
   function _beginPhase(targetIndex: number, targetPhase: 'exercise' | 'rest') {
     const exs = exercisesRef.current;
     const ex = exs[targetIndex];
-    if (!ex) { _clearMain(); _clearElapsed(); setPhase('completed'); setTimeRemaining(0); return; }
+    if (!ex) {
+      _clearMain();
+      _clearElapsed();
+      endTimeRef.current = null;
+      currentPhaseRef.current = 'completed';
+      setPhase('completed');
+      setTimeRemaining(0);
+      return;
+    }
     const duration = targetPhase === 'exercise' ? ex.duration : ex.rest;
     if (targetPhase === 'rest' && duration <= 0) { _beginPhase(targetIndex + 1, 'exercise'); return; }
     const end = Date.now() + duration * 1000;
     endTimeRef.current = end;
+    currentIndexRef.current = targetIndex;
+    currentPhaseRef.current = targetPhase;
     setCurrentIndex(targetIndex);
     setPhase(targetPhase);
     setTimeRemaining(duration);
@@ -155,6 +165,8 @@ export function useWorkoutTimer(exercises: Exercise[]): WorkoutTimerResult {
     _clearElapsed();
     endTimeRef.current = null;
     pausedRemainingRef.current = 0;
+    currentIndexRef.current = 0;
+    currentPhaseRef.current = 'idle';
     setCurrentIndex(0);
     setPhase('idle');
     setIsPaused(false);

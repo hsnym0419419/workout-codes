@@ -30,6 +30,7 @@ export type TranslationKey =
   | 'player.readyToSweat' | 'player.exercisesMinutes' | 'player.noEquipment'
   | 'player.exercises' | 'player.duration' | 'player.calories'
   | 'player.startWorkout' | 'player.workoutComplete' | 'player.greatJob'
+  | 'player.loading'
   | 'player.doItAgain' | 'player.backToHome'
   | 'player.rest' | 'player.exercise' | 'player.next' | 'player.almostDone'
   | 'player.skip' | 'player.breatheRecover'
@@ -103,6 +104,7 @@ const en: Dict = {
   'player.noEquipment': 'No equipment needed',
   'player.exercises': 'Exercises', 'player.duration': 'Duration', 'player.calories': 'Calories',
   'player.startWorkout': 'Start Workout',
+  'player.loading': 'Loading…',
   'player.workoutComplete': 'Workout Complete!',
   'player.greatJob': 'Great job! You crushed your workout.',
   'player.doItAgain': 'Do It Again', 'player.backToHome': 'Back to Home',
@@ -210,6 +212,7 @@ const ja: Dict = {
   'player.noEquipment': '器具は不要',
   'player.exercises': '種目', 'player.duration': '時間', 'player.calories': 'カロリー',
   'player.startWorkout': 'ワークアウトを開始',
+  'player.loading': '読み込み中…',
   'player.workoutComplete': 'ワークアウト完了！',
   'player.greatJob': 'お疲れ様！ワークアウトを完了しました。',
   'player.doItAgain': 'もう一度', 'player.backToHome': 'ホームに戻る',
@@ -317,6 +320,7 @@ const fr: Dict = {
   'player.noEquipment': 'Aucun équipement requis',
   'player.exercises': 'Exercices', 'player.duration': 'Durée', 'player.calories': 'Calories',
   'player.startWorkout': "Commencer l'entraînement",
+  'player.loading': 'Chargement…',
   'player.workoutComplete': 'Entraînement terminé !',
   'player.greatJob': 'Bravo ! Vous avez maîtrisé votre entraînement.',
   'player.doItAgain': 'Recommencer', 'player.backToHome': "Retour à l'accueil",
@@ -424,6 +428,7 @@ const es: Dict = {
   'player.noEquipment': 'Sin equipo necesario',
   'player.exercises': 'Ejercicios', 'player.duration': 'Duración', 'player.calories': 'Calorías',
   'player.startWorkout': 'Iniciar entrenamiento',
+  'player.loading': 'Cargando…',
   'player.workoutComplete': '¡Entrenamiento completo!',
   'player.greatJob': '¡Buen trabajo! Has superado tu entrenamiento.',
   'player.doItAgain': 'Hazlo de nuevo', 'player.backToHome': 'Volver al inicio',
@@ -531,6 +536,7 @@ const zh: Dict = {
   'player.noEquipment': '无需器械',
   'player.exercises': '动作', 'player.duration': '时长', 'player.calories': '卡路里',
   'player.startWorkout': '开始锻炼',
+  'player.loading': '加载中…',
   'player.workoutComplete': '锻炼完成！',
   'player.greatJob': '干得好！您完成了锻炼。',
   'player.doItAgain': '再来一次', 'player.backToHome': '返回主页',

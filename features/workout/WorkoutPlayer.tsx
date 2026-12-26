@@ -9,6 +9,7 @@ import {
   Image,
   useWindowDimensions,
 } from 'react-native';
+import type { ImageStyle, StyleProp, ViewStyle } from 'react-native';
 import {
   ArrowLeft,
   RotateCcw,
@@ -23,18 +24,45 @@ import {
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useWorkoutTimer } from './useWorkoutTimer';
+import { usePreloadedMedia } from './usePreloadedMedia';
 import { useHistory } from '@/hooks/useHistory';
 import { usePreferences } from '@/hooks/usePreferences';
 import { cancelReminder, syncReminder } from '@/lib/notifications';
 import { maybeShowWorkoutCompletionAd, preloadInterstitial } from '@/lib/ads/interstitial';
-import { toUri } from '@/lib/media';
 import { CountdownCircle } from '@/components/atoms/molecules/CountdownCircle';
 import { ProgressBar } from '@/components/atoms/ProgressBar';
 import { VideoPlayer } from '@/components/atoms/molecules/VideoPlayer';
-import { VideoPlaceholder } from '@/components/VideoPlaceholder';
+import { ExerciseFallback } from '@/components/ExerciseFallback';
 import { RepCounter } from '@/components/atoms/molecules/RepCounter';
 import { Exercise } from '@/types/exercise';
-import { toImageSource, getAspectRatio } from '@/lib/media';
+import { toUri, toImageSource, getAspectRatio } from '@/lib/media';
+
+type ThumbStates = ReturnType<typeof usePreloadedMedia>['thumbStates'];
+
+function ExerciseImage({
+  source,
+  state,
+  label,
+  style,
+  resizeMode,
+}: {
+  source: NonNullable<Exercise['thumbnail']>;
+  state: ThumbStates[string];
+  label: string;
+  style: StyleProp<ImageStyle>;
+  resizeMode: 'cover' | 'contain';
+}) {
+  if (state === 'failed') {
+    return <ExerciseFallback height={undefined} label={label} />;
+  }
+  return (
+    <Image
+      source={toImageSource(source)}
+      style={style}
+      resizeMode={resizeMode}
+    />
+  );
+}
 
 interface WorkoutPlayerProps {
   exercises: Exercise[];
@@ -44,9 +72,10 @@ interface WorkoutPlayerProps {
 type Colors = ReturnType<typeof useColorScheme>['colors'];
 
 function IdleView({
-  exercises, onStart, onBack, colors,
+  exercises, mediaReady, onStart, onBack, colors,
 }: {
   exercises: Exercise[];
+  mediaReady: boolean;
   onStart: () => void;
   onBack: () => void;
   colors: Colors;
@@ -92,8 +121,18 @@ function IdleView({
             </View>
           ))}
         </View>
-        <TouchableOpacity style={[styles.bigBtn, { backgroundColor: colors.primary }]} onPress={onStart} activeOpacity={0.85}>
-          <Text style={styles.bigBtnText}>{t('player.startWorkout')}</Text>
+        <TouchableOpacity
+          style={[
+            styles.bigBtn,
+            { backgroundColor: colors.primary, opacity: mediaReady ? 1 : 0.5 },
+          ]}
+          onPress={mediaReady ? onStart : undefined}
+          disabled={!mediaReady}
+          activeOpacity={0.85}
+        >
+          <Text style={styles.bigBtnText}>
+            {mediaReady ? t('player.startWorkout') : t('player.loading')}
+          </Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -153,9 +192,10 @@ function CompletedView({
 }
 
 function ActiveView({
-  timer, onBack, colors, isDark,
+  timer, thumbStates, onBack, colors, isDark,
 }: {
   timer: ReturnType<typeof useWorkoutTimer>;
+  thumbStates: ThumbStates;
   onBack: () => void;
   colors: Colors;
   isDark: boolean;
@@ -233,8 +273,10 @@ function ActiveView({
         <View style={styles.videoArea}>
           {isRest ? (
             timer.nextExercise?.thumbnail ? (
-              <Image
-                source={toImageSource(timer.nextExercise.thumbnail)}
+              <ExerciseImage
+                source={timer.nextExercise.thumbnail}
+                state={thumbStates[timer.nextExercise.id] ?? 'loaded'}
+                label={tExerciseTitle(timer.nextExercise.id, timer.nextExercise.title)}
                 style={[
                   styles.restThumb,
                   restThumbHeight ? { width: restThumbWidth, height: restThumbHeight } : null,
@@ -250,6 +292,9 @@ function ActiveView({
           ) : (() => {
             const mediaUrl = timer.currentExercise?.workoutMediaUrl ?? timer.currentExercise?.mediaUrl;
             const mediaType = timer.currentExercise?.workoutMediaType ?? timer.currentExercise?.mediaType;
+            const thumbState = timer.currentExercise
+              ? (thumbStates[timer.currentExercise.id] ?? 'loaded')
+              : 'loaded';
             return mediaUrl && mediaType ? (
               <VideoPlayer
                 key={timer.currentIndex}
@@ -258,9 +303,18 @@ function ActiveView({
                 horizontalPadding={48}
                 aspectRatio={4 / 3}
                 isWorkoutPaused={timer.isPaused}
+                fallbackLabel={
+                  timer.currentExercise
+                    ? tExerciseTitle(timer.currentExercise.id, timer.currentExercise.title)
+                    : undefined
+                }
+                showFallback={thumbState === 'failed'}
               />
             ) : (
-              <VideoPlaceholder height={170} label={timer.currentExercise ? tExerciseTitle(timer.currentExercise.id, timer.currentExercise.title) : undefined} />
+              <ExerciseFallback
+                height={170}
+                label={timer.currentExercise ? tExerciseTitle(timer.currentExercise.id, timer.currentExercise.title) : undefined}
+              />
             );
           })()}
         </View>
@@ -347,6 +401,7 @@ function ActiveView({
 export function WorkoutPlayer({ exercises, onBack }: WorkoutPlayerProps) {
   const { colors, isDark } = useColorScheme();
   const timer = useWorkoutTimer(exercises);
+  const { thumbStates, videosReady } = usePreloadedMedia(exercises);
   const { saveLog } = useHistory();
   const { preferences } = usePreferences();
   const { t } = useTranslation();
@@ -372,6 +427,7 @@ export function WorkoutPlayer({ exercises, onBack }: WorkoutPlayerProps) {
     }
   }, [exercises]);
 
+
   useEffect(() => {
     if (timer.phase === 'completed' && !savedRef.current) {
       savedRef.current = true;
@@ -393,7 +449,15 @@ export function WorkoutPlayer({ exercises, onBack }: WorkoutPlayerProps) {
   }, [timer.phase, timer.totalElapsed, timer.completedCount, timer.activeElapsed, completedCalories, exercises, saveLog, preferences.notificationsEnabled, t]);
 
   if (timer.phase === 'idle') {
-    return <IdleView exercises={exercises} onStart={timer.start} onBack={onBack} colors={colors} />;
+    return (
+      <IdleView
+        exercises={exercises}
+        mediaReady={videosReady}
+        onStart={timer.start}
+        onBack={onBack}
+        colors={colors}
+      />
+    );
   }
 
   if (timer.phase === 'completed') {
@@ -409,7 +473,7 @@ export function WorkoutPlayer({ exercises, onBack }: WorkoutPlayerProps) {
     );
   }
 
-  return <ActiveView timer={timer} onBack={onBack} colors={colors} isDark={isDark} />;
+  return <ActiveView timer={timer} thumbStates={thumbStates} onBack={onBack} colors={colors} isDark={isDark} />;
 }
 
 const styles = StyleSheet.create({

@@ -10,6 +10,7 @@ import {
 import { Video, ResizeMode, AVPlaybackStatus } from 'expo-av';
 import { MediaSource } from '@/types/exercise';
 import { toUri, toImageSource } from '@/lib/media';
+import { ExerciseFallback } from '@/components/ExerciseFallback';
 
 interface VideoPlayerProps {
   mediaUrl: MediaSource;
@@ -17,6 +18,8 @@ interface VideoPlayerProps {
   aspectRatio?: number;
   horizontalPadding?: number;
   isWorkoutPaused?: boolean;
+  showFallback?: boolean;
+  fallbackLabel?: string;
 }
 
 function WebVideoPlayer({
@@ -128,11 +131,17 @@ export function VideoPlayer({
   aspectRatio = 16 / 9,
   horizontalPadding = 40,
   isWorkoutPaused = false,
+  showFallback = false,
+  fallbackLabel,
 }: VideoPlayerProps) {
   const { width } = useWindowDimensions();
   const playerWidth = width - horizontalPadding;
   const playerHeight = Math.round(playerWidth / aspectRatio);
   const uri = toUri(mediaUrl);
+
+  if (showFallback) {
+    return <ExerciseFallback height={playerHeight} label={fallbackLabel} />;
+  }
 
   if (mediaType === 'image') {
     if (Platform.OS === 'web') {
