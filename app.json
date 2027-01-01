@@ -13,15 +13,9 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.hsnym0419419.boltexponativewind",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
-      },
-      "locales": [
-        "en",
-        "ja",
-        "fr",
-        "es",
-        "zh-Hans"
-      ]
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true
+      }
     },
     "web": {
       "bundler": "metro",
@@ -46,7 +40,26 @@
           "iosAppId": "ca-app-pub-2463212937075161~1839302640"
         }
       ],
-      "expo-localization"
+      [
+        "expo-localization",
+        {
+          "supportedLocales": [
+            "en",
+            "ja",
+            "fr",
+            "es",
+            "zh-Hans"
+          ]
+        },
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "15.1"
+          }
+        }
+      ]
     ],
     "locales": {
       "ja": {
