@@ -2,13 +2,14 @@
   "expo": {
     "name": "7 Minutes Workout",
     "slug": "bolt-expo-nativewind",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "myapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
+      "buildNumber": "36",
       "deploymentTarget": "15.0",
       "supportsTablet": true,
       "bundleIdentifier": "com.hsnym0419419.boltexponativewind",
@@ -50,7 +51,7 @@
             "es",
             "zh-Hans"
           ]
-        },
+        }
       ],
       [
         "expo-build-properties",
