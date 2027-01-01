@@ -29,7 +29,8 @@
 - 設定画面：Privacy Policy 行は削除済み（プライバシーは ABOUT セクションのみ）。利用規約行も削除（公開サイトに Terms ページが存在しないため。公開ページは privacy と support のみ：`https://workout-app-website-np1h.bolt.host/#/privacy`）
 - 本番広告ユニットID（パブリッシャー `ca-app-pub-2463212937075161`）：バナー `/1456159262`（ホームタブ下端）、インタースティシャル `/2371609511`（ワークアウト完了時・2回に1回）
 - テスト広告IDへの切替は環境変数 `EXPO_PUBLIC_USE_TEST_ADS=true` のときのみ。`eas.json` に `testads` ビルドプロファイル追加済み（production を extends、env で同変数）。production プロファイルと `.env` には設定しない運用
-- `eas.json` の `submit.production` に `ascAppId: "6785087372"` を追加済み（既存設定は保持。EAS Submit で App Store Connect への送信時に使用）
+- `eas.json` の `submit.production` に `ascAppId: "6785087372"`（EAS Submit 用。既存設定は保持）
+- `eas.json` の production プロファイルを修正済み：`autoIncrement: true` + `ios: { "image": "latest" }`（EAS 側の最新ビルドイメージを使用）
 - ATT：`requestTrackingPermissionsAsync()` を await してから `mobileAds().initialize()` を呼ぶ順序を確認済み。NSUserTrackingUsageDescription は日・仏・西・中文で設定済み
 - デバッグ用スタイルと `console.log` は一掃済み。残るログはエラー診断用警告のみ。型チェック・ビルドはエラーなし
 - 既存デザインと修正対象外の動作は変更しない方針
