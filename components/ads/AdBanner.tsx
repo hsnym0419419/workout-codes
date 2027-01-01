@@ -13,13 +13,19 @@ export function AdBanner({ style }: AdBannerProps) {
   const [loaded, setLoaded] = useState(false);
   const m = ADS_SUPPORTED ? getAdsModule() : null;
 
+  // Always render the BannerAd with real bounds so the ad request fires;
+  // hide it visually (opacity 0) until onAdLoaded. Collapse the space only
+  // when loading is known to have failed.
   if (!m || failed) return null;
 
   const { BannerAd, BannerAdSize, TestIds } = m;
   const unitId = USE_TEST_ADS ? TestIds.BANNER : AD_UNITS.banner;
 
+  // The banner must occupy real bounds while loading: a zero-height wrapper
+  // prevents the native adaptive banner from measuring itself, so the ad
+  // request is never sent. Hide with opacity until onAdLoaded fires.
   return (
-    <View style={[styles.wrap, !loaded && styles.hidden, style]}>
+    <View style={[styles.wrap, !loaded && styles.unrevealed, style]}>
       <BannerAd
         unitId={unitId}
         size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
@@ -41,7 +47,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
   },
-  hidden: {
-    height: 0,
+  unrevealed: {
+    opacity: 0,
   },
 });
