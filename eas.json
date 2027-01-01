@@ -14,21 +14,24 @@
     "production": {
       "autoIncrement": true,
       "ios": {
-        "image": "latest"
+        "image": "macos-sequoia-15.6-xcode-26.2"
       }
     },
     "testads": {
       "extends": "production",
       "env": {
         "EXPO_PUBLIC_USE_TEST_ADS": "true"
+      },
+      "ios": {
+        "image": "macos-sequoia-15.6-xcode-26.2"
       }
     }
   },
   "submit": {
-   "production": {
-    "ios": {
-      "ascAppId": "6785087372"
+    "production": {
+      "ios": {
+        "ascAppId": "6785087372"
+      }
     }
-   }
   }
 }
