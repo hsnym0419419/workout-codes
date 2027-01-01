@@ -84,9 +84,11 @@ function NativeVideoPlayer({
   const videoRef = useRef<Video>(null);
   const [isLoading, setIsLoading] = useState(true);
   const source =
-    typeof mediaUrl === 'number' || typeof mediaUrl === 'string'
+    typeof mediaUrl === 'number'
       ? mediaUrl
-      : mediaUrl.uri;
+      : typeof mediaUrl === 'string'
+        ? { uri: mediaUrl }
+        : mediaUrl;
 
   const handlePlaybackStatusUpdate = useCallback((status: AVPlaybackStatus) => {
     if (status.isLoaded) {
